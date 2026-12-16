@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="frame">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="lamp lamp-a"></span><span class="lamp lamp-b"></span></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p class="tagline">Spot the difference · five hand-drawn scenes</p>
+      </div>
+    </div>
+    <div class="level-head">
+      <div id="levelTitle" class="level-title">Level 1</div>
+      <div id="levelSub" class="level-sub"></div>
+    </div>
+    <div class="stats">
+      <div class="stat stat-big">
+        <span class="stat-label">Remaining</span>
+        <span id="remainingCount" class="stat-value">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Found</span>
+        <span id="foundCount" class="stat-value-sm">0 / 0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Score</span>
+        <span id="scoreValue" class="stat-value-sm">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Combo</span>
+        <span id="comboValue" class="stat-value-sm">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Hints</span>
+        <span id="hintsValue" class="stat-value-sm">✦✦✦</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="timer-row">
+    <span id="timerText" class="timer-text">3:00</span>
+    <div class="timer-track"><div id="timerBar" class="timer-bar"></div></div>
+    <div id="foundDots" class="found-dots" aria-label="Differences found"></div>
+  </div>
+
+  <main class="panels">
+    <figure class="panel-wrap">
+      <div id="panelLeft" class="panel" role="button" aria-label="Left picture">
+        <div id="artLeft" class="art"></div>
+        <div id="fbLeft" class="fb"></div>
+      </div>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div class="divider" aria-hidden="true"><span>vs</span></div>
+    <figure class="panel-wrap">
+      <div id="panelRight" class="panel" role="button" aria-label="Right picture">
+        <div id="artRight" class="art"></div>
+        <div id="fbRight" class="fb"></div>
+      </div>
+      <figcaption>Twin</figcaption>
+    </figure>
+  </main>
+
+  <div class="controls">
+    <p id="messageLine" class="message message-info">Find the differences</p>
+    <div class="buttons">
+      <button id="hintBtn" class="btn btn-hint">✦ Hint <small>(H)</small></button>
+      <button id="pauseBtn" class="btn">Pause <small>(P)</small></button>
+      <button id="restartBtn" class="btn">Restart level</button>
+      <button id="menuBtn" class="btn btn-ghost">Levels</button>
+    </div>
+  </div>
+  <p class="howto">Click a difference on either picture to mark it. Wrong clicks cost 5 seconds. Arrow keys move the blue ring, Enter marks it, M mutes.</p>
+</div>
+
+<div id="startOverlay" class="overlay">
+  <div class="card card-wide">
+    <h2>Twin Lanterns</h2>
+    <p class="card-lead">Two near-identical pictures, a handful of quiet changes. Find every difference before the lanterns dim.</p>
+    <ul class="rules">
+      <li>Click a difference on <b>either</b> picture — found spots ring in gold on both.</li>
+      <li>The <b>Remaining</b> counter and dots track your hunt; quick finds build a combo.</li>
+      <li>A wrong click costs <b>5 seconds</b>. Hints (✦) circle a region for 150 points.</li>
+      <li>Keyboard: arrows move the ring, Enter marks, H hint, P pause.</li>
+    </ul>
+    <div id="levelButtons" class="level-buttons"></div>
+  </div>
+</div>
+
+<div id="pauseOverlay" class="overlay overlay-hidden">
+  <div class="card">
+    <h2>Paused</h2>
+    <p>The lanterns wait for you.</p>
+    <button id="resumeBtn" class="btn btn-main">Resume</button>
+  </div>
+</div>
+
+<div id="levelClearOverlay" class="overlay overlay-hidden">
+  <div class="card">
+    <h2>Level clear!</h2>
+    <div id="clearStars" class="stars">★★★</div>
+    <p id="clearStats"></p>
+    <button id="nextLevelBtn" class="btn btn-main">Next level</button>
+  </div>
+</div>
+
+<div id="timeUpOverlay" class="overlay overlay-hidden">
+  <div class="card">
+    <h2>Time up</h2>
+    <p id="timeUpStats"></p>
+    <button id="retryBtn" class="btn btn-main">Try again</button>
+  </div>
+</div>
+
+<div id="gameClearOverlay" class="overlay overlay-hidden">
+  <div class="card card-wide">
+    <h2>All five scenes solved!</h2>
+    <p id="finalStats"></p>
+    <div id="finalRows" class="final-rows"></div>
+    <button id="playAgainBtn" class="btn btn-main">Play again</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
